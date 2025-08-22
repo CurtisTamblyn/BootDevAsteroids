@@ -10,6 +10,12 @@ def main():
     init_passes, init_fails = pygame.init()
     print(f"Init passes: {init_passes}, fails: {init_fails}")
 
+    # Clock and timing parameters
+    clock = pygame.time.Clock()
+    deltaTime = 0
+    frame_rate = 60
+
+    # Display initialization
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
     game_running = True
@@ -21,7 +27,11 @@ def main():
                 game_running = False
 
         screen.fill((0, 0, 0))
+
+        # Loop update
         if(game_running):
+            deltaTime = clock.tick(frame_rate)
+            deltaTime /= 1000
             pygame.display.flip()
 
     # Finally, quit our game
