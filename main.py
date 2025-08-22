@@ -13,7 +13,7 @@ def main():
 
     # Clock and timing parameters
     clock = pygame.time.Clock()
-    deltaTime = 0
+    delta_time = 0
     frame_rate = 60
 
     # Display initialization
@@ -33,8 +33,8 @@ def main():
 
         # Loop update
         if(game_running):
-            deltaTime = clock.tick(frame_rate)
-            deltaTime /= 1000
+            delta_time = clock.tick(frame_rate)
+            delta_time /= 1000
             pygame.display.flip()
 
     # Finally, quit our game once we're out of the game loop
