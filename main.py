@@ -28,13 +28,16 @@ def main():
             if(event.type == pygame.QUIT):
                 game_running = False
 
+        delta_time = clock.tick(frame_rate)
+        delta_time /= 1000
+
+        player.update(delta_time)
+
         screen.fill((0, 0, 0))
         player.draw(screen)
 
         # Loop update
         if(game_running):
-            delta_time = clock.tick(frame_rate)
-            delta_time /= 1000
             pygame.display.flip()
 
     # Finally, quit our game once we're out of the game loop
