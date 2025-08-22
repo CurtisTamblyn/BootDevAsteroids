@@ -48,6 +48,13 @@ def main():
 
         updatables.update(delta_time)
 
+        # Check shot-asteroid collisions
+        for asteroid in asteroids:
+            for bullet in bullets:
+                if(bullet.collides_with(asteroid)):
+                    bullet.kill()
+                    asteroid.kill()
+
         # Check player-asteroid collision
         for asteroid in asteroids:
             if(player.collides_with(asteroid)):
