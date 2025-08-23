@@ -1,6 +1,8 @@
 import pygame
+import random
 
 from circleshape import CircleShape
+from constants import ASTEROID_MIN_RADIUS
 
 class Asteroid(CircleShape):
 
@@ -15,3 +17,18 @@ class Asteroid(CircleShape):
     def update(self, delta_time):
         forward = self.velocity.rotate(0) * delta_time
         self.position += forward
+
+    def split(self):
+        self.kill()
+        if(self.radius <= ASTEROID_MIN_RADIUS):
+            return
+        
+        new_radius = self.radius - ASTEROID_MIN_RADIUS
+
+        split_angle = random.uniform(20, 50)
+
+        left_asteroid = Asteroid(self.position.x, self.position.y, new_radius)
+        left_asteroid.velocity = self.velocity.rotate(split_angle) * 1.2
+
+        right_asteroid = Asteroid(self.position.x, self.position.y, new_radius)
+        right_asteroid.velocity = self.velocity.rotate(-split_angle) * 1.2
